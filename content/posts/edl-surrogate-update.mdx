@@ -1,0 +1,18 @@
+---
+title: "EDL surrogate, week three"
+date: "2026-02-08"
+excerpt: "A small MLP gets within 6% of MD on ion occupation. The interesting part is what it gets wrong."
+---
+
+Three-week status update on the electrical double-layer surrogate.
+
+A 3-layer MLP (256-256-256, GELU) trained on 18k MD snapshots from a
+Pt(111)/0.5M NaCl interface predicts cation occupation in the Stern layer
+to within 6% MAE across held-out potentials. Training takes 12 minutes on
+my laptop GPU.
+
+The interesting failure mode is at potentials where the diffuse layer
+crosses over to overscreening — the model smooths through the inversion.
+Adding a second loss term on the dipole moment of the first water layer
+fixes about half of it. The other half is, I suspect, just not in the
+training distribution.

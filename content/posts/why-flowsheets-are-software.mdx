@@ -1,0 +1,15 @@
+---
+title: "Why flowsheets are software"
+date: "2026-03-14"
+excerpt: "A defence of treating PFDs the way frontend engineers treat a component tree."
+---
+
+Every flowsheet is a graph of stateful nodes wired by typed edges. Streams
+have schemas. Unit ops are pure functions of inlets, parameters, and a
+solver tolerance. If you squint, Aspen is a very expensive React app whose
+state lives in a fortran daemon.
+
+The interesting consequence: the same patterns that make modern software
+maintainable — composable units, version control, deterministic builds,
+typed interfaces, snapshot tests — are exactly what process engineering
+needs to escape monolithic .bkp files.
